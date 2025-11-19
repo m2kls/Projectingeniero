@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>ProjectIngeniero Labs – Construye ciencia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="ProjectIngeniero Labs: kits científicos y planos de proyectos en PDF para construir experimentos reales de física, electrónica e ingeniería."
+  />
+
+  <style>
+    :root {
+      --bg: #05060a;
+      --bg-soft: #0b0d13;
+      --card: #0f1118;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --accent-strong: #2563eb;
+      --text-main: #ffffff;
+      --text-soft: #9ca3af;
+      --text-mute: #6b7280;
+      --danger: #ef4444;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.4);
+      --shadow-subtle: 0 10px 25px rgba(0, 0, 0, 0.35);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "SF Pro Display", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* HEADER */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 6, 10, 0.95),
+        rgba(5, 6, 10, 0.85),
+        transparent
+      );
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #60a5fa, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(37, 99, 235, 0.8);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .logo-text-main {
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      font-size: 0.95rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .nav-link {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #60a5fa, #a855f7);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-tag {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-soft);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #ffffff;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.6);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.75);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-soft);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .btn-secondary:hover {
+      color: var(--text-main);
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-soft);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-main);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 25px rgba(15, 23, 42, 0.85);
+    }
+
+    .icon-arrow {
+      font-size: 1.1em;
+    }
+
+    /* MOBILE NAV */
+
+    .mobile-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.35), transparent 60%),
+        radial-gradient(circle at top right, rgba(147, 51, 234, 0.28), transparent 60%),
+        radial-gradient(circle at bottom, rgba(34, 197, 94, 0.12), transparent 55%),
+        linear-gradient(to bottom, #020617, #020617 55%, #020617 100%);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 3.5rem;
+      padding: 4.5rem 0 3.5rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.15rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 4vw, 3.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(90deg, #60a5fa, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.02rem;
+      color: var(--text-soft);
+      max-width: 32rem;
+      line-height: 1.6;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      font-size: 0.8rem;
+      color: var(--text-mute);
+    }
+
+    .hero-meta-item strong {
+      color: var(--text-soft);
+      display: block;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      padding: 1.7rem;
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 60%),
+        rgba(15, 23, 42, 0.96);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .hero-pill {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.15);
+      border: 1px solid rgba(22, 163, 74, 0.7);
+      color: #bbf7d0;
+    }
+
+    .hero-metric {
+      font-size: 1.7rem;
+      font-weight: 650;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-metric-sub {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+    }
+
+    .hero-progress {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 1);
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .hero-progress-bar {
+      width: 78%;
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #a3e635);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.8);
+    }
+
+    .hero-card-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .hero-card-row span strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 0.1rem;
+    }
+
+    /* SECTION BASE */
+
+    section {
+      scroll-margin-top: 80px;
+    }
+
+    .section {
+      padding: 3.5rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      max-width: 28rem;
+      line-height: 1.6;
+    }
+
+    .section-header-cta {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .section-header-cta a {
+      color: var(--accent);
+    }
+
+    .section-alt-bg {
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 1));
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    /* PRODUCT GRIDS */
+
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.1rem 1.2rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.7);
+      border-color: rgba(148, 163, 184, 0.6);
+      background: linear-gradient(
+        145deg,
+        rgba(15, 23, 42, 1),
+        rgba(15, 23, 42, 0.96)
+      );
+    }
+
+    .product-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--text-mute);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .badge-soft {
+      border-color: rgba(59, 130, 246, 0.7);
+      background: var(--accent-soft);
+      color: #bfdbfe;
+    }
+
+    .product-title {
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .product-price {
+      font-weight: 600;
+    }
+
+    .product-meta small {
+      color: var(--text-mute);
+      font-size: 0.78rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    /* HOW IT WORKS */
+
+    .steps {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: rgba(15, 23, 42, 0.9);
+      flex-shrink: 0;
+    }
+
+    .step-body h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-body p {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    /* TRUST / FEATURE STRIP */
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 1.7rem;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .trust-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    /* FAQ */
+
+    .faq-grid {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .faq-item {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 1rem 1.1rem;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .faq-q {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .faq-a {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    /* SHOWCASE / COMMUNITY */
+
+    .showcase-card {
+      border-radius: var(--radius-xl);
+      padding: 1.5rem 1.6rem;
+      background: radial-gradient(
+          circle at top left,
+          rgba(59, 130, 246, 0.12),
+          transparent 55%
+        ),
+        rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 1.2rem;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .showcase-tag {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-bottom: 0.4rem;
+    }
+
+    .showcase-title {
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .showcase-desc {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+    }
+
+    .showcase-meta {
+      font-size: 0.8rem;
+      color: var(--text-mute);
+    }
+
+    .showcase-mock {
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top, #0b1220, #020617);
+      padding: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .showcase-mock-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.7rem;
+      align-items: center;
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .mock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #4b5563;
+    }
+
+    .showcase-mock-body {
+      border-radius: 14px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 0.8rem;
+      background: radial-gradient(circle at top left, #020617, #020617);
+    }
+
+    .showcase-mock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .showcase-mock-row strong {
+      color: var(--text-main);
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.7rem;
+      color: var(--text-soft);
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 2.5rem 0 2rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      background: #020617;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 1.8rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-brand p {
+      margin-top: 0.6rem;
+      color: var(--text-soft);
+      max-width: 20rem;
+      line-height: 1.5;
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      font-size: 0.82rem;
+    }
+
+    .footer-links h4 {
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .footer-links a {
+      color: var(--text-soft);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-main);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-mute);
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom a {
+      color: var(--text-soft);
+    }
+
+    .footer-bottom a:hover {
+      color: var(--text-main);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 3.3rem;
+      }
+
+      .hero-card {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .showcase-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 0.7rem 0;
+      }
+
+      .nav-list {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: rgba(2, 6, 23, 0.97);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        padding: 0.8rem 1.5rem 1rem;
+        display: none;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .nav-list.nav-open {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .hero-inner {
+        padding-bottom: 3rem;
+      }
+
+      .hero-title {
+        font-size: 2.2rem;
+      }
+
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1.1rem;
+      }
+
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .showcase-card {
+        padding: 1.2rem 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo" aria-label="Ir al inicio">
+        <div class="logo-mark">Pi</div>
+        <div>
+          <div class="logo-text-main">ProjectIngeniero</div>
+          <div class="logo-text-sub">LABS</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav-list" id="navList">
+          <li><a href="#kits" class="nav-link">Kits científicos</a></li>
+          <li><a href="#planos" class="nav-link">Planos en PDF</a></li>
+          <li><a href="#como-funciona" class="nav-link">Cómo funciona</a></li>
+          <li><a href="#comunidad" class="nav-link">Comunidad</a></li>
+          <li><a href="#faq" class="nav-link">Preguntas</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <span class="nav-tag">Envíos internacionales</span>
+          <button class="btn btn-primary" type="button">
+            Acceder a la tienda
+            <span class="icon-arrow">↗</span>
+          </button>
+        </div>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú">
+          ☰
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="hero-kicker">
+            <span class="hero-kicker-dot"></span>
+            Ciencia que se construye, no solo se mira.
+          </div>
+
+          <h1 class="hero-title">
+            Convierte tu mesa en un
+            <span class="highlight">laboratorio de ingeniería</span>.
+          </h1>
+
+          <p class="hero-subtitle">
+            Kits científicos físicos y planos en PDF para que puedas
+            construir proyectos reales de física, electrónica e ingeniería
+            desde casa. Pensado para estudiantes, makers y curiosos
+            que quieren aprender tocando.
+          </p>
+
+          <div class="hero-cta-group">
+            <button class="btn btn-primary" type="button">
+              Ver proyectos destacados
+              <span class="icon-arrow">➜</span>
+            </button>
+            <button class="btn btn-secondary" type="button">
+              Explorar planos en PDF
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <strong>Hecho por un estudiante de física e economía</strong>
+              Contenido explicado con ejemplos reales y lenguaje claro.
+            </div>
+            <div class="hero-meta-item">
+              <strong>Diseñado para estudiantes e ingenieros</strong>
+              Desde tu primer circuito hasta proyectos avanzados.
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Resumen de tu progreso">
+          <div class="hero-card-header">
+            <div>
+              <div class="hero-card-title">
+                Tu progreso construyendo ciencia
+              </div>
+            </div>
+            <span class="hero-pill">Nuevo contenido cada mes</span>
+          </div>
+
+          <div class="hero-metric">+24 proyectos</div>
+          <div class="hero-metric-sub">
+            Entre kits físicos y planos descargables para construir motores,
+            experimentos de física, robots y más.
+          </div>
+
+          <div class="hero-progress">
+            <div class="hero-progress-bar"></div>
+          </div>
+
+          <div class="hero-card-row">
+            <span>
+              <strong>Proyectos físicos</strong>
+              Kits completos listos para usar.
+            </span>
+            <span>
+              <strong>Proyectos en PDF</strong>
+              Planos paso a paso al instante.
+            </span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KITS CIENTÍFICOS -->
+    <section id="kits" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Productos físicos</div>
+            <h2 class="section-title">Kits científicos listos para experimentar</h2>
+            <p class="section-subtitle">
+              Selección de kits y material científico para que puedas
+              construir, medir y entender la física que ves en clase.
+            </p>
+          </div>
+          <div class="section-header-cta">
+            Prefieres proyectos DIY desde cero?
+            <br />
+            <a href="#planos">Echa un vistazo a los planos en PDF →</a>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <!-- Kit 1 -->
+          <article class="product-card">
+            <div class="product-badge-row">
+              <span class="badge-soft">
+                <span class="badge-dot"></span>
+                Kit favorito de la comunidad
+              </span>
+              <span class="pill">
+                <span class="pill-dot"></span>
+                Nivel: Intermedio
+              </span>
+            </div>
+            <h3 class="product-title">Kit de Física y Energía – Motor Stirling</h3>
+            <p class="product-desc">
+              Construye un motor Stirling real y entiende en la práctica
+              ciclos térmicos, transferencia de calor y eficiencia.
+              Incluye piezas, materiales y guía ilustrada.
+            </p>
+            <div class="product-meta">
+              <div>
+                <div class="product-price">74,90 €</div>
+                <small>Envío en 4–7 días</small>
+              </div>
+              <button class="btn btn-ghost" type="button">
+                Añadir al carrito
+              </button>
+            </div>
+          </article>
+
+          <!-- Kit 2 -->
+          <article class="product-card">
+            <div class="product-badge-row">
+              <span class="badge">
+                <span class="badge-dot"></span>
+                Electrónica + programación
+              </span>
+              <span class="pill">
+                <span class="pill-dot"></span>
+                Nivel: Principiante
+              </span>
+            </div>
+            <h3 class="product-title">Starter Pack Arduino para Física</h3>
+            <p class="product-desc">
+              Todo lo necesario para empezar a usar Arduino aplicado
+              a experimentos de física: sensores, cables, protoboard
+              y ejemplos preparados.
+            </p>
+            <div class="product-meta">
+              <div>
+                <div class="product-price">59,90 €</div>
+                <small>Incluye ejemplos listos para copiar</small>
+              </div>
+              <button class="btn btn-ghost" type="button">
+                Añadir al carrito
+              </button>
+            </div>
+          </article>
+
+          <!-- Kit 3 -->
+          <article class="product-card">
+            <div class="product-badge-row">
+              <span class="badge">
+                <span class="badge-dot" style="background:#facc15;"></span>
+                Física de ondas
+              </span>
+              <span class="pill">
+                <span class="pill-dot"></span>
+                Nivel: Avanzado
+              </span>
+            </div>
+            <h3 class="product-title">Kit de Interferometría y Ondas</h3>
+            <p class="product-desc">
+              Experimenta con interferencias, difracción y patrones de ondas.
+              Ideal para cursos de física moderna, óptica y laboratorio casero.
+            </p>
+            <div class="product-meta">
+              <div>
+                <div class="product-price">89,00 €</div>
+                <small>Proyectos sugeridos incluidos</small>
+              </div>
+              <button class="btn btn-ghost" type="button">
+                Añadir al carrito
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <span class="trust-dot"></span>
+            Kits seleccionados pensando en estudiantes y makers reales.
+          </div>
+          <div class="trust-item">
+            <span class="trust-dot"></span>
+            Guias en español, sin tecnicismos innecesarios.
+          </div>
+          <div class="trust-item">
+            <span class="trust-dot"></span>
+            Envíos gestionados por proveedores verificados.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS EN PDF -->
+    <section id="planos" class="section section-alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Proyectos descargables</div>
+            <h2 class="section-title">Planos en PDF para construir tus propios proyectos</h2>
+            <p class="section-subtitle">
+              Descarga al instante planos detallados con lista de materiales,
+              esquemas, fotos y explicación teórica. Tú pones las manos, yo te doy el mapa.
+            </p>
+          </div>
+          <div class="section-header-cta">
+            Compra una vez, úsalo para siempre.
+            <br />
+            Perfecto para trabajos, TFGs y proyectos personales.
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <!-- PDF 1 -->
+          <article class="product-card">
+            <div class="product-badge-row">
+              <span class="badge-soft">
+                <span class="badge-dot"></span>
+                PDF descargable
+              </span>
+              <span class="pill">
+                <span class="pill-dot"></span>
+                Incluye teoría + práctica
+              </span>
+            </div>
+            <h3 class="product-title">Cohete de agua estabilizado – Proyecto completo</h3>
+            <p class="product-desc">
+              Planos para construir un cohete de agua con aletas, lanzador,
+              cálculos de alcance, explicación de la física y propuesta
+              de prácticas para clase.
+            </p>
+            <div class="product-meta">
+              <div>
+                <div class="product-price">17,00 €</div>
+                <small>Entrega inmediata en PDF</small>
+              </div>
+              <button class="btn btn-ghost" type="button">
+                Comprar PDF
+              </button>
+            </div>
+          </article>
+
+          <!-- PDF 2 -->
+          <article class="product-card">
+            <div class="product-badge-row">
+              <span class="badge-soft">
+                <span class="badge-dot"></span>
+                Proyecto Arduino
+              </span>
+              <span class="pill">
+                <span class="pill-dot"></span>
+                Código incluido
+              </span>
+            </div>
+            <h3 class="product-title">Plataforma vibratoria para modos normales</h3>
+            <p class="product-desc">
+              Diseña un sistema sencillo para visualizar modos normales,
+              frecuencias de resonancia y patrones de ondas usando Arduino
+              y materiales accesibles.
+            </p>
+            <div class="product-meta">
+              <div>
+                <div class="product-price">21,00 €</div>
+                <small>PDF + archivos de código</small>
+              </div>
+              <button class="btn btn-ghost" type="button">
+                Comprar PDF
+              </button>
+            </div>
+          </article>
+
+          <!-- PDF 3 -->
+          <article class="product-card">
+            <div class="product-badge-row">
+              <span class="badge-soft">
+                <span class="badge-dot"></span>
+                Paquete ahorro
+              </span>
+              <span class="pill">
+                <span class="pill-dot"></span>
+                3 proyectos en uno
+              </span>
+            </div>
+            <h3 class="product-title">Pack Física I – Mecánica y energía</h3>
+            <p class="product-desc">
+              Tres proyectos conectados con el temario de Física I:
+              péndulo doble, rampa con rozamiento y sistema masa-muelle
+              con medición de datos.
+            </p>
+            <div class="product-meta">
+              <div>
+                <div class="product-price">29,00 €</div>
+                <small>Ideal para reforzar la asignatura</small>
+              </div>
+              <button class="btn btn-ghost" type="button">
+                Comprar pack
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Cómo funciona</div>
+            <h2 class="section-title">De tu feed de Instagram a tu mesa de trabajo</h2>
+            <p class="section-subtitle">
+              El proceso está pensado para que pases del vídeo que ves en
+              @projectingeniero a tener el proyecto montado delante de ti.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-body">
+                <h3>Descubre el proyecto en Instagram</h3>
+                <p>
+                  Subo contenido explicando el proyecto, la idea detrás y
+                  qué conceptos estás trabajando (física, electrónica, etc.).
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-body">
+                <h3>Elige: kit físico o plano en PDF</h3>
+                <p>
+                  Si quieres todo listo, compras el kit físico. Si prefieres
+                  hacerlo con tus propios materiales, te llevas el plano
+                  detallado en PDF.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-body">
+                <h3>Construye con guía paso a paso</h3>
+                <p>
+                  Cada proyecto está pensado para que puedas seguirlo aunque
+                  no seas “pro” montando cosas. Fotos, esquemas y explicación
+                  teórica en lenguaje claro.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">4</div>
+              <div class="step-body">
+                <h3>Comparte tu resultado con la comunidad</h3>
+                <p>
+                  Puedes enviarme tu proyecto terminado o etiquetar a
+                  @projectingeniero para aparecer en futuras publicaciones
+                  y ayudar a otros a inspirarse.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-card" id="comunidad">
+            <div>
+              <div class="showcase-tag">Comunidad ProjectIngeniero</div>
+              <h3 class="showcase-title">Aprendes tú, pero no estás solo</h3>
+              <p class="showcase-desc">
+                La idea no es solo vender productos, sino crear una comunidad
+                de gente que disfruta de la ciencia construyendo cosas.
+                Con tus proyectos, feedback y dudas, la tienda irá mejorando.
+              </p>
+              <p class="showcase-meta">
+                ¿Tienes una idea de proyecto que te gustaría ver aquí?
+                Próximamente podrás proponer tus propios diseños para convertirlos
+                en planos o kits.
+              </p>
+            </div>
+            <div class="showcase-mock" aria-label="Ejemplo de proyecto en PDF">
+              <div class="showcase-mock-header">
+                <div class="mock-dots">
+                  <span class="mock-dot"></span>
+                  <span class="mock-dot"></span>
+                  <span class="mock-dot"></span>
+                </div>
+                <span>Proyecto: Cohete de agua</span>
+              </div>
+              <div class="showcase-mock-body">
+                <div class="showcase-mock-row">
+                  <span>Duración estimada</span>
+                  <strong>3–4 horas</strong>
+                </div>
+                <div class="showcase-mock-row">
+                  <span>Conceptos clave</span>
+                  <strong>Cinemática, presión, energía</strong>
+                </div>
+                <div class="showcase-mock-row">
+                  <span>Dificultad</span>
+                  <strong>Media</strong>
+                </div>
+                <div style="margin-top:0.7rem; font-size:0.78rem; color:var(--text-soft);">
+                  Cada PDF incluye:
+                  <ul style="margin:0.4rem 0 0 1.1rem; list-style:disc;">
+                    <li>Lista de materiales con opciones baratas</li>
+                    <li>Esquemas a escala y fotos del montaje</li>
+                    <li>Explicación teórica enlazada con el temario</li>
+                    <li>Sugerencias para presentarlo como trabajo o práctica</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Preguntas frecuentes</div>
+            <h2 class="section-title">Dudas típicas antes de construir</h2>
+            <p class="section-subtitle">
+              Aquí tienes respuesta rápida a las dudas más comunes.
+              Siempre podrás escribirme si necesitas algo más específico.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-2 faq-grid">
+          <article class="faq-item">
+            <h3 class="faq-q">¿Los kits son dropshipping?</h3>
+            <p class="faq-a">
+              Los kits se envían directamente desde proveedores con los que
+              trabajo para reducir tiempos y costes. Yo me encargo de diseñar
+              los proyectos, seleccionar el material y acompañarte con la guía
+              para que todo tenga sentido a nivel científico y educativo.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">¿Qué diferencia hay entre el kit y el PDF?</h3>
+            <p class="faq-a">
+              El kit incluye las piezas físicas + guía. El PDF es solo el
+              diseño del proyecto: planos, explicación y lista de materiales
+              para que tú compres lo que te falte donde prefieras.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">¿Necesito tener mucha experiencia montando cosas?</h3>
+            <p class="faq-a">
+              No. Muchos proyectos están pensados para que puedas empezar
+              con nivel cero, e ir subiendo dificultad. En la ficha de cada
+              producto verás el nivel recomendado.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">¿Puedo usar estos proyectos para clase o trabajos?</h3>
+            <p class="faq-a">
+              Sí. De hecho, muchos están pensados precisamente para eso:
+              prácticas de laboratorio, trabajos de asignaturas de física,
+              tecnología, ingeniería o incluso TFG/TFM si los desarrollas más.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">¿Cómo recibiré los PDFs?</h3>
+            <p class="faq-a">
+              Tras el pago tendrás acceso inmediato a la descarga del PDF,
+              y también recibirás un enlace en tu correo para poder
+              descargarlo cuando quieras.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">¿Haces proyectos a medida?</h3>
+            <p class="faq-a">
+              Próximamente habilitaré un apartado para proyectos a medida.
+              Si eres profesor, centro educativo o simplemente quieres
+              algo muy concreto, podrás pedirme un diseño personalizado.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-mark">Pi</div>
+            <div>
+              <div class="logo-text-main">ProjectIngeniero</div>
+              <div class="logo-text-sub">LABS</div>
+            </div>
+          </div>
+          <p>
+            Una tienda creada por un estudiante de física y análisis económico
+            que también está en tu situación: exámenes, proyectos, poco tiempo
+            y muchas ganas de aprender de verdad.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4>Tienda</h4>
+            <ul>
+              <li><a href="#kits">Kits científicos</a></li>
+              <li><a href="#planos">Planos en PDF</a></li>
+              <li><a href="#como-funciona">Cómo funciona</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Comunidad</h4>
+            <ul>
+              <li><a href="#comunidad">Proyecto y comunidad</a></li>
+              <li><a href="#" aria-disabled="true">Programa de afiliados (próximamente)</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Contacto</h4>
+            <ul>
+              <li><a href="#">Escríbeme por Instagram</a></li>
+              <li><a href="mailto:hola@projectingeniero.com">hola@projectingeniero.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> ProjectIngeniero Labs. Todos los derechos reservados.</span>
+        <span>
+          <a href="#">Política de privacidad</a> ·
+          <a href="#">Términos de uso</a> ·
+          <a href="#">Política de cookies</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Año actual en el footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Toggle menú móvil
+    const mobileToggle = document.getElementById("mobileToggle");
+    const navList = document.getElementById("navList");
+
+    mobileToggle.addEventListener("click", () => {
+      navList.classList.toggle("nav-open");
+    });
+
+    // Cerrar menú móvil al hacer click en un enlace
+    navList.addEventListener("click", (e) => {
+      if (e.target.tagName === "A") {
+        navList.classList.remove("nav-open");
+      }
+    });
+  </script>
+</body>
+</html>
